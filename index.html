@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Patente senza sbatti</title>
+<link rel="canonical" href="https://patentesenzasbatti.it/">
+<meta property="og:title" content="Solo non vuol dire sempre falso. Riconosci la trappola?">
+<meta property="og:description" content="Prova due quiz della patente B in 30 secondi, poi allenati gratis.">
+<meta property="og:url" content="https://patentesenzasbatti.it/">
+<meta name="description" content="Prova due quiz veri della patente B in 30 secondi, poi allenati gratis sui tuoi errori con Allenatore Patente.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd21f">
+<style>
+:root{color-scheme:light;--giallo:#ffd21f;--blu:#0b4ba0;--asfalto:#24272b;--nero:#101214;--bianco:#fff}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--giallo);color:var(--nero);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.06;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(28px,6vw,42px)}
+p{margin:0}
+.w{max-width:1080px;margin:auto;padding-inline:20px}
+button,.vai{font:inherit;font-weight:800;border:0;cursor:pointer;min-height:56px;color:inherit}
+:focus-visible{outline:4px solid var(--nero);outline-offset:3px}
+.scuro :focus-visible{outline-color:var(--giallo)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.prova{padding-top:26px}
+.prova .w{display:grid;gap:22px}
+h1{font-size:clamp(33px,8.6vw,58px)}
+.sotto{font-size:18px;margin-top:10px}
+.palo{position:relative;padding-bottom:44px}
+.palo::after{content:"";position:absolute;bottom:0;left:50%;width:18px;height:46px;margin-left:-9px;background:#8d9499;border-inline:3px solid #6d7479}
+.cartello{position:relative;z-index:1;background:var(--blu);color:var(--bianco);border-radius:18px;padding:22px 20px;border:5px solid var(--bianco);box-shadow:0 0 0 3px var(--blu);margin:3px}
+.conta{font-size:15px;font-weight:600}
+#frase{font-size:clamp(23px,5.8vw,34px);line-height:1.2;font-weight:700;margin-block:8px 20px;text-wrap:pretty}
+#frase b{background:var(--giallo);color:var(--nero);padding:0 .18em;border-radius:5px}
+.frecce{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.frecce button{background:var(--bianco);color:var(--nero);font-size:23px;min-height:68px}
+#vero{clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 50%);padding-left:18px}
+#falso{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%);padding-right:18px}
+.frecce button:focus-visible{outline:0;background:var(--giallo)}
+.frecce button:active{background:var(--giallo)}
+.esito strong{display:block;font-size:25px;line-height:1.2}
+.esito p{margin-block:6px 16px;font-size:18px}
+.avanti{background:var(--giallo);color:var(--nero);width:100%;border-radius:10px;padding:12px 18px;font-size:19px}
+.cartello :focus-visible{outline-color:var(--bianco)}
+@media(min-width:860px){.prova{padding-top:56px}.prova .w{grid-template-columns:1fr 1.15fr;gap:52px;align-items:center}.palo{padding-bottom:90px}.palo::after{height:92px}}
+</style>
+<main>
+<section class="prova"><div class="w">
+ <div><h1>Solo non vuol dire sempre falso. Riconosci la trappola?</h1>
+ <p class="sotto">Prova due quiz in 30 secondi. Poi allenati gratis sugli errori.</p></div>
+ <div class="palo"><div class="cartello">
+  <p class="conta" id="conta">Domanda 1 di 2</p>
+  <p id="frase">Il casco deve essere completamente allacciato solo sui percorsi extraurbani</p>
+  <div class="frecce" id="frecce"><button id="vero" type="button">Vero</button><button id="falso" type="button">Falso</button></div>
+  <div class="esito" id="esito" role="status" tabindex="-1" hidden><strong id="titolo"></strong><p id="perche"></p></div>
+  <button class="avanti" id="avanti" type="button" hidden></button>
+  <noscript>Per rispondere serve JavaScript. Puoi comunque aprire l'app dal bottone più sotto.</noscript>
+ </div></div>
+</div></section>
+
+<style>
+.strada{background:var(--asfalto);color:var(--bianco);padding-block:0 52px}
+.riga{height:10px;margin-bottom:44px;background:repeating-linear-gradient(90deg,var(--bianco) 0 48px,transparent 48px 84px)}
+.strada .w{display:grid;gap:30px}
+.strada p{max-width:60ch;margin-top:12px;font-size:18px}
+.vai{display:inline-flex;align-items:center;justify-content:center;text-align:center;background:var(--giallo);color:var(--nero);text-decoration:none;border-radius:12px;padding:16px 30px;font-size:21px;width:100%}
+.strada .nota{font-size:16px}
+@media(min-width:860px){.strada .w{grid-template-columns:1.2fr 1fr;gap:60px;align-items:end}}
+</style>
+<section class="strada scuro" id="lezione"><div class="riga"></div><div class="w">
+ <div><h2 id="lt">Vuoi allenarti su tutti i quiz?</h2>
+ <p id="lp">Allenatore Patente è gratis. Ti fa rifare le domande che sbagli finché le impari.</p></div>
+ <div><a class="vai" id="vai" href="https://www.cristianbedin.it/allenatore-patente/?da=tiktok">Allenati gratis</a>
+ <p class="nota">Ti iscrivi con nome, mail e 4 numeri ed entri subito. Se sei minorenne, usa la mail di un genitore.</p></div>
+</div></section>
+
+<style>
+.numeri{background:var(--bianco);padding-block:52px}
+.barra{display:grid;grid-template-columns:185fr 61fr;gap:6px;margin-block:24px 14px}
+.barra div{padding:14px;min-height:96px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700}
+.barra b{font-size:clamp(30px,8vw,54px);line-height:1}
+.barra .f{background:var(--blu);color:var(--bianco)}.barra .v{background:var(--giallo)}
+.numeri p{max-width:66ch}
+.piccolo{font-size:15px;margin-top:10px}
+.app{padding-block:52px}
+.app ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0}
+.app li{padding-block:18px;border-top:3px solid var(--nero);font-size:18px}
+.app li b{display:block;font-size:22px;line-height:1.25;margin-bottom:4px}
+@media(min-width:760px){.app ul{grid-template-columns:repeat(3,1fr);gap:30px}}
+.dato{margin-top:34px;max-width:66ch}
+footer{background:var(--nero);color:var(--bianco);padding-block:30px;font-size:15px}
+footer p+p{margin-top:8px}
+a{color:inherit}
+</style>
+<section class="numeri"><div class="w">
+ <h2>Se rispondi sempre falso, ne sbagli 61</h2>
+ <div class="barra"><div class="f"><b>185</b>falsi</div><div class="v"><b>61</b>veri</div></div>
+ <p>Sono i 246 quiz con la parola «solo», contati uno per uno.</p>
+ <p class="piccolo">Conteggio sul listato ministeriale 2023 della patente B, 7.139 domande.</p>
+</div></section>
+<section class="app"><div class="w">
+ <h2>Nell'app ti alleni sui quiz che sbagli tu</h2>
+ <ul>
+  <li><b>L'errore torna</b>Finisce nel quaderno ed esce quando rispondi giusto tre volte di fila.</li>
+  <li><b>La domanda si ascolta</b>Tocchi Voce e l'app te la legge, anche due volte.</li>
+  <li><b>Simuli l'esame</b>Fai l'Esame vero a tempo e poi rivedi ogni sbaglio.</li>
+ </ul>
+ <p class="dato">Nel 2025 quasi 4 prove di teoria su 10 per la patente B non sono state superate: 39,73%. Fonte: <a href="https://www.mit.gov.it/nfsmitgov/files/media/documentazione/2026-04/Esiti%20Esami%202025.pdf">Ministero dei Trasporti, esiti esami 2025</a>.</p>
+</div></section>
+</main>
+<footer class="scuro"><div class="w">
+ <p>Allenatore Patente è un'app gratuita di Cristian Bedin. Non è un sito del Ministero e non garantisce la promozione.</p>
+ <p>Qui contiamo solo quante persone provano i quiz e aprono l'app, senza nomi e senza cookie.</p>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const Q=[
+ {f:'Il casco deve essere completamente allacciato solo sui percorsi extraurbani',h:'Il casco deve essere completamente allacciato <b>solo</b> sui percorsi extraurbani',r:false,
+  si:'Giusto, è falso',no:'Ci sei cascato: è falso',p:'Il casco va allacciato sempre, anche in città. Qui «solo» lascia fuori strade dove serve.',a:'Vai alla seconda'},
+ {f:'In una zona a traffico limitato possono circolare solo i veicoli autorizzati',h:'In una zona a traffico limitato possono circolare <b>solo</b> i veicoli autorizzati',r:true,
+  si:'Giusto, è vero',no:'Ci sei cascato: è vero',p:'Senza autorizzazione nella zona a traffico limitato non entri. Qui «solo» dice la regola com\'è.',a:'Scopri come si riconosce'}];
+let n=0;
+// Conta solo sul sito vero: numeri totali, nessun dato della persona.
+const conta=e=>{ if(!/(^|\.)patentesenzasbatti\.it$/.test(location.hostname)) return;
+  try{ fetch('https://www.cristianbedin.it/patente-senza-sbatti/conta.php?e='+e,{method:'POST',mode:'no-cors',keepalive:true}).catch(()=>{}); }catch(_){} };
+addEventListener('error',()=>conta('errore'));
+conta('visita');
+const da=(new URLSearchParams(location.search).get('da')||'').toLowerCase();
+if(/^(tiktok|tt(0[1-9]|10))$/.test(da)) $('vai').href='https://www.cristianbedin.it/allenatore-patente/?da='+da;
+const rispondi=v=>{ const q=Q[n]; conta('risposta'+(n+1));
+  $('frase').innerHTML=q.h; $('titolo').textContent=v===q.r?q.si:q.no; $('perche').textContent=q.p;
+  $('frecce').hidden=true; $('esito').hidden=false; $('avanti').hidden=false; $('avanti').textContent=q.a; $('esito').focus({preventScroll:true}); };
+$('vero').onclick=()=>rispondi(true); $('falso').onclick=()=>rispondi(false);
+$('avanti').onclick=()=>{ if(n===0){ n=1; $('conta').textContent='Domanda 2 di 2'; $('frase').textContent=Q[1].f;
+   $('esito').hidden=true; $('avanti').hidden=true; $('frecce').hidden=false; $('vero').focus({preventScroll:true}); }
+  else { $('lt').textContent='Stessa parola, risposta opposta';
+   $('lp').textContent='«Solo» ti avvisa che la frase lascia fuori qualcosa. Per decidere leggila tutta e chiediti: quello che lascia fuori, deve restare fuori davvero?';
+   $('lezione').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); } };
+$('vai').addEventListener('click',()=>conta('apri_app'));
+}
+</script>
+</body>
+</html>
