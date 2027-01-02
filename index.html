@@ -77,7 +77,7 @@ h1{font-size:clamp(33px,8.6vw,58px)}
 <section class="strada scuro" id="lezione"><div class="riga"></div><div class="w">
  <div><h2 id="lt">Vuoi allenarti su tutti i quiz?</h2>
  <p id="lp">Allenatore Patente è gratis. Ti fa rifare le domande che sbagli finché le impari.</p></div>
- <div><a class="vai" id="vai" href="https://www.cristianbedin.it/allenatore-patente/?da=tiktok">Allenati gratis</a>
+ <div><a class="vai" id="vai" href="/app/?da=tiktok">Allenati gratis</a>
  <p class="nota">Ti iscrivi con nome, mail e 4 numeri ed entri subito. Se sei minorenne, usa la mail di un genitore.</p></div>
 </div></section>
 
@@ -134,7 +134,7 @@ const conta=e=>{ if(!/(^|\.)patentesenzasbatti\.it$/.test(location.hostname)) re
 addEventListener('error',()=>conta('errore'));
 conta('visita');
 const da=(new URLSearchParams(location.search).get('da')||'').toLowerCase();
-if(/^(tiktok|tt(0[1-9]|10))$/.test(da)) $('vai').href='https://www.cristianbedin.it/allenatore-patente/?da='+da;
+if(/^(tiktok|tt(0[1-9]|10))$/.test(da)) $('vai').href='/app/?da='+da;
 const rispondi=v=>{ const q=Q[n]; conta('risposta'+(n+1));
   $('frase').innerHTML=q.h; $('titolo').textContent=v===q.r?q.si:q.no; $('perche').textContent=q.p;
   $('frecce').hidden=true; $('esito').hidden=false; $('avanti').hidden=false; $('avanti').textContent=q.a; $('esito').focus({preventScroll:true}); };
