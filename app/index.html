@@ -13,7 +13,7 @@ try {
 </script>
 <meta name="author" content="Cristian Bedin">
 <meta name="copyright" content="(c) 2026 Cristian Bedin. Tutti i diritti riservati.">
-<meta name="versione" content="330">
+<meta name="versione" content="331">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -145,7 +145,7 @@ button:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
 <body>
 
 <div class="banda"><div class="wrap">
-  <h1>Allenatore Patente <span id="ver" style="font-size:15px;font-weight:600;opacity:.85;letter-spacing:0">v3.4</span></h1>
+  <h1>Allenatore Patente <span id="ver" style="font-size:15px;font-weight:600;opacity:.85;letter-spacing:0">v3.4.1</span></h1>
   <button class="btn-chiaro" id="btn-voce" aria-pressed="true">Voce: sì</button>
   <button class="btn-chiaro" id="btn-home" hidden>Menu</button>
 </div></div>
@@ -801,7 +801,7 @@ function menu(){
     <button class="modo" data-m="esame"><span class="ico">🎓</span><b>Prova d'esame</b><span>30 domande, 20 minuti</span></button>
     <button class="modo" data-m="errori"><span class="ico">📒</span><b>Quaderno errori</b><span>${err.length?err.length+' da ripassare':'Vuoto'}</span></button>
   </div>
-  <p class="nota" style="text-align:center">Versione 3.4 del 02/01/2027. Quando esce una versione nuova compare un avviso arancione: toccalo e l'app si aggiorna.</p>
+  <p class="nota" style="text-align:center">Versione 3.4.1 del 02/01/2027. Quando esce una versione nuova compare un avviso arancione: toccalo e l'app si aggiorna.</p>
   <p class="nota" style="text-align:center">Allenatore Patente © 2026 Cristian Bedin. Tutti i diritti riservati. Programma, storie e spiegazioni non si possono copiare, nemmeno in parte, senza il permesso scritto dell'autore.</p>
   <p class="nota">Il metodo in una riga: non leggere tutto. Cerca la parola che decide, poi chiediti: c'è la verità, sì o no? Sì vuol dire vero, no vuol dire falso, e non cambi idea.</p>`;
   $('#b-oggi').onclick=()=>avviaOggi();
@@ -1732,7 +1732,7 @@ chiediNome=function(poi){
     if(!conMail&&r.stato===200&&r.j&&r.j.nuovo&&r.j.iscrizione){ msg('Non trovo questo nome. Se è la prima volta, tocca "Prima volta? Iscriviti".'); return; }
     if(r.stato===403){ msg('Codice sbagliato. Riprova.'); return; }
     if(r.stato===429){ msg('Troppi tentativi. Riprova fra 15 minuti.'); return; }
-    if(r.stato===423){ msg(r.j&&r.j.stato==='rifiutato'?'Questo nome non è stato accettato. Parla con Cristian.':'Cristian non ti ha ancora approvato. Riprova più tardi.'); return; }
+    if(r.stato===423){ msg(r.j&&r.j.stato==='rifiutato'?'Questo nome non è stato accettato. Scrivi a allenatorepatente@cristianbedin.it.':'Cristian non ti ha ancora approvato. Riprova più tardi.'); return; }
     if(r.stato!==200||!r.j){ msg('Non riesco a collegarmi. Controlla internet e riprova.'); return; }
     if(r.j.nuovo&&conferma){ const rq=await contoChiama({azione:'richiedi',sync:nome,pin});
       if(rq.stato===200&&rq.j&&rq.j.stato==='attesa'){ inAttesa(nome,poi); return; }
@@ -2189,7 +2189,7 @@ const FAQ=[
  ['Quanto costa?','Niente. L\'app è gratuita.'],
  ['Come faccio a entrare la prima volta?','Tocca "Prima volta? Iscriviti". Scrivi il tuo nome, la tua mail (o quella di un genitore se sei minorenne) e scegli 4 numeri. Entri subito. Le volte dopo usi la mail e i tuoi 4 numeri.'],
  ['Devo aspettare per entrare?','No. Appena ti iscrivi puoi cominciare.'],
- ['Ho dimenticato i 4 numeri. Cosa faccio?','I numeri li conosci solo tu: non li può leggere nessuno. Chiedi a Cristian: te ne dà 4 nuovi in un attimo.'],
+ ['Ho dimenticato i 4 numeri. Cosa faccio?','I numeri li conosci solo tu: non li può leggere nessuno. Scrivi a Cristian, allenatorepatente@cristianbedin.it, dalla mail con cui ti sei iscritto: ti dà 4 numeri nuovi.'],
  ['Funziona sul telefono?','Sì, su telefono, tablet e computer. Sul telefono puoi aggiungerla alla schermata Home: si apre come un\'app normale.'],
  ['Posso usarla su due dispositivi?','Sì. Entra con lo stesso nome e lo stesso codice: i tuoi progressi ti seguono.'],
  ['Serve internet?','Sì, per entrare, per salvare i progressi e per caricare i quiz veri.'],
@@ -2292,7 +2292,7 @@ function autoscuolePagina(torna){
       <p class="nota" style="margin-top:10px">Appena ti iscrivi entri subito. Le volte dopo userai la mail e i tuoi 4 numeri: sono la tua password. Salviamo solo nome, mail, numeri e i tuoi progressi, per l'accesso e per avvisi su questa app.</p>
       <p style="text-align:center;margin:0"><a id="i-privacy" href="#privacy">Informativa privacy</a></p>`;
     sc.after(f);
-    const az=sc.querySelector('.azioni'); if(az&&!document.getElementById('c-dim')){ const d=document.createElement('button'); d.id='c-dim'; d.textContent='Ho dimenticato i numeri'; d.onclick=()=>{ const mm=$('#c-msg'); mm.style.color='#1d4ea3'; mm.textContent='Chiedi a Cristian: ti dà 4 numeri nuovi in un attimo.'; parla(mm.textContent); }; az.appendChild(d); }
+    const az=sc.querySelector('.azioni'); if(az&&!document.getElementById('c-dim')){ const d=document.createElement('button'); d.id='c-dim'; d.textContent='Ho dimenticato i numeri'; d.onclick=()=>{ const mm=$('#c-msg'); mm.style.color='#1d4ea3'; mm.textContent='Scrivi a Cristian dalla mail con cui ti sei iscritto: ti dà 4 numeri nuovi.'; parla(mm.textContent); mm.insertAdjacentHTML('beforeend','<br>'+scriviCristian('Ho dimenticato i 4 numeri','Ciao Cristian, ho dimenticato i miei 4 numeri. Il mio nome nell\'app è: ')); }; az.appendChild(d); }
     const scheda=qual=>{ sc.style.display=qual==='entra'?'':'none'; f.hidden=false; f.style.display=qual==='iscrivi'?'':'none'; [['#t-entra','entra'],['#t-iscrivi','iscrivi']].forEach(([id,q])=>{ const t=$(id), on=q===qual; t.style.background=on?'#1d4ea3':''; t.style.color=on?'#fff':''; t.style.fontWeight=on?'800':''; t.setAttribute('aria-pressed',on); }); };
     $('#t-entra').onclick=()=>scheda('entra'); $('#t-iscrivi').onclick=()=>{ scheda('iscrivi'); parla('Iscriviti. Scrivi il tuo nome, la tua mail e scegli quattro numeri.'); };
     const apriPrivacy=e=>{ e.preventDefault(); privacyPagina(()=>chiediNome(poi)); };
@@ -2587,6 +2587,20 @@ function cartelloGuida(apri){
     d.innerHTML='<h2 style="margin:0">Abbiamo cambiato casa</h2><p style="font-size:20px;margin:0;text-align:center">Rientra una volta con il tuo nome o la tua mail e i tuoi 4 numeri. I tuoi progressi ci sono tutti.</p><p style="font-size:17px;margin:0;text-align:center">Se avevi l\'icona sul telefono, togli quella vecchia e aggiungi questa pagina alla schermata Home.</p>';
     app.prepend(d); }; }
 
+/* ========== 328, 27/12/2026, richiesta di Cristian: dove l'app dice di scrivergli, c'è la sua mail ========== */
+const MAIL_CRISTIAN='allenatorepatente@cristianbedin.it';
+function linkCristian(oggetto,testo){ return 'mailto:'+MAIL_CRISTIAN+'?subject='+encodeURIComponent('Allenatore Patente: '+oggetto)+(testo?'&body='+encodeURIComponent(testo):''); }
+function scriviCristian(oggetto,testo){ return '<a class="scrivi-cristian" href="'+esc(linkCristian(oggetto,testo))+'" style="display:inline-block;margin:10px 0 4px;padding:12px 20px;border-radius:12px;background:var(--blu);color:#fff;font-weight:800;font-size:20px;text-decoration:none">✉️ Scrivi a Cristian</a><br><span style="font-size:17px;font-weight:400;user-select:text;-webkit-user-select:text">'+MAIL_CRISTIAN+'</span>'; }
+{ const _c=comeFunziona; comeFunziona=function(){ _c.apply(this,arguments);
+    const d=document.createElement('div'); d.className='scheda'; d.id='contatto'; d.style.textAlign='center';
+    d.innerHTML='<h2 style="margin:0">Serve aiuto?</h2><p style="font-size:19px;margin:0">Se qualcosa non ti è chiaro, non funziona o hai un\'idea, scrivimi.</p><div>'+scriviCristian('ho bisogno di aiuto','')+'</div>';
+    const f=$('#faq'); if(f) f.before(d); else app.appendChild(d);
+    const o=app.querySelector('.guida-voce'); if(o) o.insertAdjacentHTML('afterend','<p style="font-size:18px;margin:0">Serve aiuto? <a class="scrivi-cristian" href="'+esc(linkCristian('ho bisogno di aiuto',''))+'">Scrivi a Cristian</a></p>');
+    app.querySelectorAll('#faq p').forEach(p=>{ if(p.textContent.includes(MAIL_CRISTIAN)) p.innerHTML=p.innerHTML.replace(MAIL_CRISTIAN,'<a href="'+esc(linkCristian('ho dimenticato i 4 numeri',''))+'">'+MAIL_CRISTIAN+'</a>'); }); }; }
+function collegaDillo(){ app.querySelectorAll('#pronto-esame div,.fine .esito span').forEach(e=>{ if(!e.children.length&&e.textContent.includes('Dillo a Cristian')) e.innerHTML=esc(e.textContent).replace('Dillo a Cristian','<a class="scrivi-cristian" href="'+esc(linkCristian('sono pronto per l\'esame','Ciao Cristian, ho superato 3 esami veri di fila!'))+'">Dillo a Cristian</a>'); }); }
+{ const _r=risultato; risultato=function(){ _r.apply(this,arguments); collegaDillo(); }; }
+{ const _a=aggiungiBottoneStat; aggiungiBottoneStat=function(){ _a(); collegaDillo(); }; }
+
 (function avvio(){
   const q=new URLSearchParams(location.search);
   if(q.has('cristian')){ if(sessionStorage.getItem('consoleKris')) pannelloCristian('sessione'); else ingressoConsole(); return; }
@@ -2596,7 +2610,7 @@ function cartelloGuida(apri){
 </script>
 <script>
 /* Aggiornamento automatico: se sul sito c'e una versione piu nuova, ricarica da solo */
-(function(){var mm=document.querySelector('meta[name="versione"]'),mia=mm?mm.content:"330";/* 18/12/2026: la versione si legge dal meta, cosi non resta indietro *//* 310, decisione di Cristian del 09/12/2026: niente ricarica a sorpresa; quando c'e una versione nuova compare un avviso lampeggiante, lo tocchi e l'app si aggiorna da sola */
+(function(){var mm=document.querySelector('meta[name="versione"]'),mia=mm?mm.content:"331";/* 18/12/2026: la versione si legge dal meta, cosi non resta indietro *//* 310, decisione di Cristian del 09/12/2026: niente ricarica a sorpresa; quando c'e una versione nuova compare un avviso lampeggiante, lo tocchi e l'app si aggiorna da sola */
 function vaiNuova(v){var c=new URLSearchParams(location.search).get("cristian");location.replace("./?v="+v+"&t="+Date.now()+(c?"&cristian="+"console":""))}
 function mostraAgg(v){if(document.getElementById("agg-app"))return;var st=document.createElement("style");st.textContent="@keyframes aggLampeggia{0%,100%{opacity:1;transform:translateX(-50%) scale(1)}50%{opacity:.45;transform:translateX(-50%) scale(1.04)}} #agg-app{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;background:#e67e22;color:#fff;border:3px solid #fff;border-radius:16px;padding:16px 22px;font-size:22px;font-weight:800;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer;animation:aggLampeggia 1s ease-in-out infinite;width:min(92vw,480px);text-align:center}";document.head.appendChild(st);var b=document.createElement("button");b.id="agg-app";b.type="button";b.textContent="\u{1F504} C'\u00e8 una versione nuova: tocca qui per aggiornare";b.onclick=function(){b.textContent="Aggiorno...";vaiNuova(v)};document.body.appendChild(b)}
 function controlla(){fetch("./index.html?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="versione" content="(\d+)"/);if(m&&m[1]!==mia){mostraAgg(m[1])}}).catch(function(){})}
