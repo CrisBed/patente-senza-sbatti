@@ -1,0 +1,23 @@
+{
+ "name": "Allenatore Patente",
+ "short_name": "Allenatore Patente",
+ "start_url": "./?v=6",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef2f7",
+ "theme_color": "#1f4fa3",
+ "lang": "it",
+ "icons": [
+  {
+   "src": "icona-192.png?v=6",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icona-512.png?v=6",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
